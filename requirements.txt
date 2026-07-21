@@ -1,0 +1,21 @@
+# ==========================================
+# Dependências do Bot-Telegram-Routheon
+# ==========================================
+
+# Telegram Bot Framework (Assíncrono e Moderno)
+aiogram==3.10.0
+
+# Banco de Dados e ORM Assíncrono (SQLAlchemy 2.0 + PostgreSQL Driver)
+SQLAlchemy[asyncio]==2.0.31
+asyncpg==0.29.0
+alembic==1.13.2
+
+# Gerenciamento de Configuração, Variáveis e Tipagem (Pydantic V2)
+pydantic==2.8.2
+pydantic-settings==2.3.4
+
+# Utilitários de Log e Segurança (Structured Logging com Máscara PII)
+structlog==24.2.0
+
+# Utilitários Gerais
+python-dotenv==1.0.1
