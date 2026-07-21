@@ -1,0 +1,91 @@
+# ==========================================
+# Variáveis de Ambiente e Segredos
+# ==========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.yaml
+
+# ==========================================
+# SO e Arquivos de Sistema
+# ==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==========================================
+# IDEs e Editores
+# ==========================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ==========================================
+# Node.js & Web / Frontend
+# ==========================================
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.output/
+.cache/
+.vite/
+*.tsbuildinfo
+
+# ==========================================
+# Python & Ciência de Dados / IA
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+.venv/
+env/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+*.ipynb_checkpoints/
+
+# ==========================================
+# C++ & Robótica / ROS (se aplicável)
+# ==========================================
+*.o
+*.obj
+*.exe
+*.dll
+*.dylib
+*.a
+*.lib
+*.out
+devel/
+install/
+build_isolated/
+log/
+
+# ==========================================
+# Arquivos Temporários e de Teste
+# ==========================================
+tmp/
+temp/
+coverage/
