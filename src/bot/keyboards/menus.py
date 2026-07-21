@@ -1,7 +1,8 @@
 """
-Teclados Interativos (Inline/Reply Keyboards).
+Teclados Interativos (Inline Keyboards).
 
-Constrói os botões de aceite da política LGPD e botões de navegação rápida.
+Constrói os botões de aceite da política LGPD e botões de navegação rápida
+com formatação limpa e formal.
 """
 
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
@@ -28,13 +29,13 @@ def get_lgpd_keyboard() -> InlineKeyboardMarkup:
 
 
 def get_main_menu_keyboard() -> InlineKeyboardMarkup:
-    """Retorna teclado com atalhos de consulta rápida de processos."""
+    """Retorna teclado com atalhos de consulta rápida de processos sem símbolos."""
     buttons = [
         [
-            InlineKeyboardButton(text="📋 Listar Processos Recentes", callback_data="query_recent")
+            InlineKeyboardButton(text="Listar Processos Recentes", callback_data="query_recent")
         ],
         [
-            InlineKeyboardButton(text="🔍 Ajuda / Como Buscar", callback_data="query_help")
+            InlineKeyboardButton(text="Ajuda / Como Buscar", callback_data="query_help")
         ]
     ]
     return InlineKeyboardMarkup(inline_keyboard=buttons)

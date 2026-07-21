@@ -34,27 +34,24 @@ async def init_database() -> None:
     """
     try:
         async with engine.begin() as conn:
-            # Em modo dev ou primeira instância, podemos rodar run_sync(Base.metadata.create_all)
             await conn.run_sync(Base.metadata.create_all)
         logger.info("Conexão e verificação de tabelas no PostgreSQL concluídas com sucesso.")
     except Exception as e:
-        logger.error("Falha ao conectar ou inicializar o PostgreSQL. Verifique suas credenciais no .env", error=str(e))
-        # Não damos raise fatal aqui para permitir depuração caso o banco esteja desligado localmente
-        # Em produção, pode-se optar por sys.exit(1) se o banco for estritamente obrigatório na partida
+        logger.error("Falha ao conectar ou inicializar o PostgreSQL. Verifique suas credenciais no arquivo .env", error=str(e))
 
 
 async def main() -> None:
     """Função principal de inicialização do Bot."""
     logger.info("=====================================================")
-    logger.info("🤖 INICIANDO BOT TELEGRAM ROUTHEON (LGPD SAFE) 🤖")
+    logger.info("INICIANDO SERVIÇO BOT TELEGRAM ROUTHEON (LGPD SAFE)")
     logger.info("=====================================================")
 
     # 1. Inicializa Conexão com Banco de Dados
     await init_database()
 
     # 2. Inicializa o Bot Telegram
-    if settings.BOT_TOKEN == "123456789:ABCdefGHIjklMNOpqrsTUVwxyz-example":
-        logger.warning("ATENÇÃO: O BOT_TOKEN no .env ainda está com o valor padrão de exemplo.")
+    if settings.BOT_TOKEN in ("sua_chave_do_bot_aqui", "123456789:ABCdefGHIjklMNOpqrsTUVwxyz-example"):
+        logger.warning("ATENÇÃO: O BOT_TOKEN no arquivo .env ainda está configurado com o valor padrão de exemplo.")
 
     bot = Bot(
         token=settings.BOT_TOKEN,
@@ -63,27 +60,24 @@ async def main() -> None:
 
     dp = Dispatcher()
 
-    # 3. Registro dos Middlewares (A ordem de registro impacta a execução: externa -> interna)
-    # Primeiro: log seguro que intercepta a requisição antes de tudo
+    # 3. Registro dos Middlewares
     dp.message.outer_middleware(LGPDLoggerMiddleware())
     dp.callback_query.outer_middleware(LGPDLoggerMiddleware())
 
-    # Segundo: injeção de sessão do banco de dados para os handlers
     dp.message.middleware(DatabaseMiddleware())
     dp.callback_query.middleware(DatabaseMiddleware())
 
-    # Terceiro: verificação de segurança, autorização por código de acesso e LGPD
     dp.message.middleware(AuthMiddleware())
     dp.callback_query.middleware(AuthMiddleware())
 
-    # 4. Registro de Routers dos Handlers (ordem importa: comandos específicos -> fallback)
+    # 4. Registro de Routers
     dp.include_router(start.router)
     dp.include_router(process_query.router)
     dp.include_router(fallback.router)
 
     # 5. Inicializa o Polling
     try:
-        logger.info("Bot está rodando e ouvindo mensagens do Telegram...")
+        logger.info("Serviço em execução. Ouvindo eventos do Telegram...")
         await bot.delete_webhook(drop_pending_updates=True)
         await dp.start_polling(bot)
     except Exception as e:
@@ -92,7 +86,7 @@ async def main() -> None:
         logger.info("Encerrando conexões com PostgreSQL e Bot...")
         await engine.dispose()
         await bot.session.close()
-        logger.info("Bot encerrado com sucesso.")
+        logger.info("Serviço encerrado com sucesso.")
 
 
 if __name__ == "__main__":

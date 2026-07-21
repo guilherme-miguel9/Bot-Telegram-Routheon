@@ -14,10 +14,10 @@ from pydantic import Field, PostgresDsn, computed_field
 
 class Settings(BaseSettings):
     # =========================================================================
-    # 🤖 1. BOT TELEGRAM
+    # 1. BOT TELEGRAM
     # =========================================================================
     BOT_TOKEN: str = Field(
-        default="123456789:ABCdefGHIjklMNOpqrsTUVwxyz-example",
+        default="sua_chave_do_bot_aqui",
         description="Token de autenticação do bot no Telegram (gerado via @BotFather)"
     )
     REQUIRE_ACCESS_CODE: bool = Field(
@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     )
 
     # =========================================================================
-    # 🗄️ 2. BANCO DE DADOS POSTGRESQL
+    # 2. BANCO DE DADOS POSTGRESQL
     # =========================================================================
     POSTGRES_USER: str = Field(default="postgres", description="Usuário do PostgreSQL")
     POSTGRES_PASSWORD: str = Field(default="secret_password", description="Senha do PostgreSQL")
@@ -46,7 +46,7 @@ class Settings(BaseSettings):
     DB_MAX_OVERFLOW: int = Field(default=20, description="Conexões extras temporárias no pool")
     DB_ECHO: bool = Field(
         default=False,
-        description="Se True, imprime as queries SQL executadas. DEVE SER False EM PRODUÇÃO para não vazar dados nos logs!"
+        description="Se True, imprime as queries SQL executadas. DEVE SER False EM PRODUÇÃO para não vazar dados nos logs."
     )
 
     @computed_field
@@ -59,39 +59,39 @@ class Settings(BaseSettings):
         )
 
     # =========================================================================
-    # 🔒 3. MENSAGENS E TEXTOS EM EVIDÊNCIA (REVISÃO FÁCIL DO USUÁRIO)
+    # 3. MENSAGENS E TEXTOS EM EVIDÊNCIA (REVISÃO FÁCIL DO USUÁRIO)
     # =========================================================================
     LGPD_POLICY_TEXT: str = Field(
         default=(
-            "📋 **Termo de Consentimento e Privacidade (LGPD)**\n\n"
+            "Termo de Consentimento e Privacidade (LGPD)\n\n"
             "Para garantir a segurança dos dados e o cumprimento da Lei Geral de Proteção de Dados "
             "(Lei nº 13.709/2018), informamos que:\n\n"
-            "1️⃣ Registramos apenas seu ID de usuário do Telegram e carimbo de data/hora para fins de auditoria e segurança.\n"
-            "2️⃣ Nenhuma informação pessoal sensível é compartilhada com terceiros.\n"
-            "3️⃣ Todas as consultas realizadas são monitoradas para auditoria interna e prevenção de vazamentos.\n\n"
+            "1. Registramos apenas seu ID de usuário do Telegram e carimbo de data e hora para fins de auditoria e segurança de acesso.\n"
+            "2. Nenhuma informação pessoal sensível é compartilhada ou retida por terceiros.\n"
+            "3. Todas as consultas realizadas são monitoradas para auditoria interna e prevenção de vazamentos.\n\n"
             "Para continuar e utilizar o sistema, confirme que você leu e concorda com os termos acima."
         ),
         description="Texto exibido ao usuário solicitando aceite dos termos de privacidade"
     )
 
-    LGPD_CONSENT_BUTTON_TEXT: str = Field(default="✅ Aceito os Termos LGPD")
-    LGPD_DECLINE_BUTTON_TEXT: str = Field(default="❌ Recuso o Acesso")
+    LGPD_CONSENT_BUTTON_TEXT: str = Field(default="Aceito os Termos LGPD")
+    LGPD_DECLINE_BUTTON_TEXT: str = Field(default="Recuso o Acesso")
 
     MSG_ACCESS_DENIED: str = Field(
-        default="❌ **Acesso Negado.** Você não possui permissão para consultar dados ou não aceitou os termos de privacidade."
+        default="Acesso Negado. Você não possui permissão para consultar dados ou não aceitou os termos de privacidade."
     )
     MSG_REQUEST_ACCESS_CODE: str = Field(
-        default="🔑 **Autenticação Necessária**\n\nPor favor, digite seu **Código de Acesso** para liberar o uso do bot:"
+        default="Autenticação Necessária\n\nPor favor, digite seu Código de Acesso para liberar a utilização do sistema:"
     )
     MSG_ACCESS_GRANTED: str = Field(
-        default="✅ **Código validado com sucesso!** Seu acesso ao sistema de consulta de processos foi liberado."
+        default="Código validado com sucesso. Seu acesso ao sistema de consulta de processos foi liberado."
     )
     MSG_INVALID_CODE: str = Field(
-        default="❌ **Código inválido, expirado ou já utilizado.** Verifique o código e tente novamente."
+        default="Código inválido, expirado ou já utilizado. Verifique o código com o administrador e tente novamente."
     )
 
     # =========================================================================
-    # ⚙️ CONFIGURAÇÃO PYDANTIC
+    # CONFIGURAÇÃO PYDANTIC
     # =========================================================================
     model_config = SettingsConfigDict(
         env_file=".env",

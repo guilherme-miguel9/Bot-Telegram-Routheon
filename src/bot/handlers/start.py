@@ -46,8 +46,8 @@ async def cmd_start(message: Message, session: AsyncSession):
         return
 
     await message.answer(
-        f"🤖 **Bem-vindo de volta ao Bot Routheon!**\n\n"
-        "Seu acesso está ativo e seguro. Escolha uma das opções abaixo ou digite `/buscar <termo>` para consultar informações dos processos:",
+        "Bem-vindo ao Sistema de Consulta Routheon.\n\n"
+        "Seu acesso está ativo e verificado. Selecione uma das opções abaixo ou utilize o comando `/buscar <termo>` para consultar informações dos processos:",
         reply_markup=get_main_menu_keyboard(),
         parse_mode="Markdown"
     )
@@ -65,24 +65,23 @@ async def callback_lgpd_action(callback: CallbackQuery, session: AsyncSession):
     await auth_service.process_lgpd_decision(callback.from_user.id, consented)
 
     if consented:
-        # Após aceitar a LGPD, checa se ainda precisa de código de acesso
         state = await auth_service.check_user_access_state(callback.from_user.id)
         if state == AuthState.NEEDS_ACCESS_CODE:
             await callback.message.edit_text(
-                f"✅ **Termos LGPD aceitos com sucesso!**\n\n{settings.MSG_REQUEST_ACCESS_CODE}",
+                f"Termos de Privacidade (LGPD) aceitos com sucesso.\n\n{settings.MSG_REQUEST_ACCESS_CODE}",
                 parse_mode="Markdown"
             )
         else:
             await callback.message.edit_text(
-                "✅ **Termos aceitos e acesso liberado!**\n\n"
-                "Você já pode consultar informações de processos digitando `/buscar <termo>` ou `/recentes`.",
+                "Termos aceitos e acesso liberado.\n\n"
+                "Você está autorizado a realizar consultas no sistema utilizando os comandos `/buscar <termo>` ou `/recentes`.",
                 reply_markup=get_main_menu_keyboard(),
                 parse_mode="Markdown"
             )
     else:
         await callback.message.edit_text(
-            "❌ **Acesso Recusado.** Como você não concordou com os termos de privacidade LGPD, não poderemos realizar consultas no banco de dados.\n\n"
-            "Se mudar de ideia, digite `/start` a qualquer momento.",
+            "Acesso Recusado.\n\nComo os termos de privacidade (LGPD) não foram aceitos, o sistema não poderá realizar consultas no banco de dados.\n\n"
+            "Para iniciar o processo de aceite novamente, digite `/start` a qualquer momento.",
             parse_mode="Markdown"
         )
     await callback.answer()

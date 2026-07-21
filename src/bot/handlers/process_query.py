@@ -2,7 +2,7 @@
 Handlers para Consulta de Informações de Processos (`process_query.py`).
 
 Responde aos comandos `/buscar <termo>`, `/recentes`, `/ajuda` e interações via botões
-para retirar e exibir os dados de processos do PostgreSQL de forma segura.
+para retirar e exibir os dados de processos do PostgreSQL de forma segura e formal.
 """
 
 from aiogram import Router, F
@@ -24,9 +24,9 @@ async def cmd_search_process(message: Message, command: CommandObject, session: 
     """
     if not command.args or not command.args.strip():
         await message.answer(
-            "⚠️ **Como usar a busca:**\n"
+            "Como utilizar a busca:\n"
             "Digite `/buscar <termo>`\n\n"
-            "Exemplo: `/buscar PROC-101` ou `/buscar Inspeção`",
+            "Exemplo: `/buscar PROC-101` ou `/buscar inspecao`",
             parse_mode="Markdown"
         )
         return
@@ -48,12 +48,12 @@ async def cmd_list_recent(message: Message, session: AsyncSession):
     results = await repo.list_recent_or_active(limit=5)
 
     if not results:
-        await message.answer("📭 Nenhum processo ativo encontrado no banco de dados no momento.")
+        await message.answer("Nenhum processo ativo encontrado no banco de dados no momento.")
         return
 
     process_service = ProcessService(session)
     cards = [process_service.format_process_card(p) for p in results]
-    response_text = "📋 **Últimos Processos Ativos:**\n\n" + "\n".join(cards)
+    response_text = "Últimos Processos Ativos:\n\n" + "\n".join(cards)
 
     await message.answer(response_text, reply_markup=get_main_menu_keyboard(), parse_mode="Markdown")
 
@@ -67,11 +67,11 @@ async def callback_query_recent(callback: CallbackQuery, session: AsyncSession):
     results = await repo.list_recent_or_active(limit=5)
 
     if not results:
-        await callback.message.answer("📭 Nenhum processo ativo encontrado no banco de dados no momento.")
+        await callback.message.answer("Nenhum processo ativo encontrado no banco de dados no momento.")
     else:
         process_service = ProcessService(session)
         cards = [process_service.format_process_card(p) for p in results]
-        response_text = "📋 **Últimos Processos Ativos:**\n\n" + "\n".join(cards)
+        response_text = "Últimos Processos Ativos:\n\n" + "\n".join(cards)
         await callback.message.answer(response_text, reply_markup=get_main_menu_keyboard(), parse_mode="Markdown")
     await callback.answer()
 
@@ -82,11 +82,11 @@ async def callback_query_help(callback: CallbackQuery):
     if not callback.message:
         return
     help_text = (
-        "💡 **Guia de Consulta ao Banco de Processos:**\n\n"
-        "1. `/buscar <termo>` — Pesquisa por código (ex: `PROC-101`), título ou palavra-chave no texto do processo.\n"
-        "2. `/recentes` — Lista rapidamente os últimos processos atualizados.\n"
-        "3. `/start` — Volta ao menu inicial e verifica suas permissões de acesso.\n\n"
-        "🔒 *Segurança:* Suas requisições são auditadas em conformidade com a LGPD."
+        "Guia de Consulta ao Banco de Processos:\n\n"
+        "1. `/buscar <termo>` — Pesquisa por código identificador (exemplo: `PROC-101`), título ou palavra-chave contida no processo.\n"
+        "2. `/recentes` — Lista rapidamente os últimos processos atualizados disponíveis no sistema.\n"
+        "3. `/start` — Retorna ao menu inicial e verifica suas permissões de acesso.\n\n"
+        "Segurança: Todas as requisições são monitoradas em conformidade com as normas da LGPD."
     )
     await callback.message.answer(help_text, reply_markup=get_main_menu_keyboard(), parse_mode="Markdown")
     await callback.answer()
